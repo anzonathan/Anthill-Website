@@ -1,0 +1,10 @@
+{
+  "description": "An open-source framework for students and researchers to simulate, train, coordinate, and monitor heterogeneous robot swarms using motion planning.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
