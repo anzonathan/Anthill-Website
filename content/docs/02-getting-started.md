@@ -35,9 +35,12 @@ Your browser opens `http://127.0.0.1:8000` with four robots driving to random go
 Pull a small tool-calling model and restart with the chat on:
 
 ```bash
-ollama pull ibm/granite4:3b
+ollama pull qwen3:1.7b
+export LLM_MODEL=qwen3:1.7b       # PowerShell: $env:LLM_MODEL = "qwen3:1.7b"
 uv run anthill run --web --llm
 ```
+
+We recommend `qwen3:1.7b`: it is the model Anthill was tested with and answers in about 20 s on a laptop CPU.
 
 In the chat panel, type:
 

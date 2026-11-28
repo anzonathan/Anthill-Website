@@ -8,9 +8,12 @@ order: 2
 Start the app with `--llm` and use the **Operator chat**:
 
 ```bash
-ollama pull ibm/granite4:3b       # default model: small, supports tool calling
+ollama pull qwen3:1.7b            # recommended: small, fast, supports tool calling
+export LLM_MODEL=qwen3:1.7b       # PowerShell: $env:LLM_MODEL = "qwen3:1.7b"
 uv run anthill run --web --llm
 ```
+
+**Use `qwen3:1.7b`.** It is the model Anthill was developed and tested with: about 20 s per command on a laptop CPU with thinking off (the default), against 2–5 min for `ibm/granite4:3b`. Anthill still falls back to `ibm/granite4:3b` when `LLM_MODEL` is unset, so set it (or pick `qwen3:1.7b` in the chat header).
 
 ## How a message becomes motion
 

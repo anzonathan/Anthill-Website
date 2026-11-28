@@ -12,7 +12,7 @@ Anthill reads these from the **environment**; it does not load a `.env` file. Se
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `LLM_PROVIDER` | `ollama` | `ollama`, or anything else for an OpenAI-compatible API |
-| `LLM_MODEL` | `ibm/granite4:3b` (Ollama), `gpt-4o-mini` (others) | model name; must support tool calling to move robots |
+| `LLM_MODEL` | `ibm/granite4:3b` (Ollama), `gpt-4o-mini` (others) | model name; must support tool calling to move robots. **Recommended: `qwen3:1.7b`**, the model Anthill was tested with |
 | `LLM_BASE_URL` | `http://localhost:11434/v1` for Ollama | API endpoint (`/v1` is added for Ollama) |
 | `OLLAMA_BASE_URL` | | older name for the Ollama address, used when `LLM_BASE_URL` is unset |
 | `LLM_API_KEY` | `ollama` for Ollama | API key |
