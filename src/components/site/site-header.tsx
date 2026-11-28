@@ -73,7 +73,7 @@ export function SiteFooter() {
         {[
           { title: "Product", items: [["Live demo", "/login"], ["Platform", "/#platform"], ["Brand system", "/brand"]] },
           { title: "Docs", items: [["Getting started", "/docs/getting-started"], ["Installation", "/docs/installation"], ["Core concepts", "/docs/core-concepts"], ["CLI reference", "/docs/cli"]] },
-          { title: "Community", items: [["GitHub", "https://github.com/anzonathan/Ant-Hill"], ["Issues", "https://github.com/anzonathan/Ant-Hill/issues"], ["Contributing", "/docs/contributing-code"], ["Website source", "https://github.com/anzonathan/Anthill-Website"]] },
+          { title: "Community", items: [["GitHub", "https://github.com/anzonathan/Ant-Hill"], ["Issues", "https://github.com/anzonathan/Ant-Hill/issues"], ["Contributing", "/docs/contributing-code"]] },
         ].map((col) => (
           <div key={col.title} className="space-y-3">
             <h3 className="eyebrow text-muted-foreground">{col.title}</h3>
