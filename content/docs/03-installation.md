@@ -18,20 +18,57 @@ order: 3
 
 ## Install the tools
 
-| Tool | macOS / Linux | Windows (PowerShell) |
-| --- | --- | --- |
-| uv | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
-| pnpm | `npm install -g pnpm` (after installing Node) | same |
+Install Node.js 20+ first, then pick your platform:
+
+:::tabs
+== macOS / Linux
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+npm install -g pnpm
+```
+
+== Windows (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+npm install -g pnpm
+```
+:::
 
 ## Install Anthill
 
 ```bash
 git clone https://github.com/anzonathan/Ant-Hill.git
 cd Ant-Hill
-uv sync --dev                                   # core: 2D simulator, web server, LLM chat
-uv sync --dev --extra mujoco                    # + MuJoCo 3D physics
-uv sync --dev --extra mujoco --extra rl         # + RL benchmark (gymnasium)
-pnpm -C web install && pnpm -C web build        # web app frontend
+```
+
+Pick the version you need:
+
+:::tabs
+== 2D only
+
+```bash
+uv sync --dev
+```
+
+== MuJoCo
+
+```bash
+uv sync --dev --extra mujoco
+```
+
+== MuJoCo + RL
+
+```bash
+uv sync --dev --extra mujoco --extra rl
+```
+:::
+
+Then build the web app:
+
+```bash
+pnpm -C web install && pnpm -C web build
 ```
 
 > [!WARNING]
@@ -48,11 +85,23 @@ uv run anthill run --web
 
 On macOS, MuJoCo's viewer only opens under `mjpython`. On Linux and Windows, plain Python opens it.
 
-| | macOS | Linux and Windows |
-| --- | --- | --- |
-| Web app with the 3D window | `uv run mjpython -m anthill.cli run --web --llm` | `uv run anthill run --web --llm` |
-| LeKiwi demo | `uv run mjpython examples/mujoco_lekiwi_demo.py` | `uv run python examples/mujoco_lekiwi_demo.py` |
-| Keyboard demo | `uv run mjpython examples/mujoco_teleop.py` | `uv run python examples/mujoco_teleop.py` |
+:::tabs
+== macOS
+
+| Action | Command |
+| --- | --- |
+| Web app with the 3D window | `uv run mjpython -m anthill.cli run --web --llm` |
+| LeKiwi demo | `uv run mjpython examples/mujoco_lekiwi_demo.py` |
+| Keyboard demo | `uv run mjpython examples/mujoco_teleop.py` |
+
+== Linux / Windows
+
+| Action | Command |
+| --- | --- |
+| Web app with the 3D window | `uv run anthill run --web --llm` |
+| LeKiwi demo | `uv run python examples/mujoco_lekiwi_demo.py` |
+| Keyboard demo | `uv run python examples/mujoco_teleop.py` |
+:::
 
 Without the window, MuJoCo sessions still run and show on the web canvas.
 

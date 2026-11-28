@@ -6,6 +6,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 import { CodeBlock } from "@/components/docs/code-block";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 const ADMONITIONS = {
@@ -21,6 +22,60 @@ function textOf(node: ReactNode): string {
   if (Array.isArray(node)) return node.map(textOf).join("");
   if (node && typeof node === "object" && "props" in node) return textOf((node as { props: { children?: ReactNode } }).props.children);
   return "";
+}
+
+type TabGroup = { label: string; body: string };
+type DocBlock = string | { tabs: TabGroup[] };
+
+/** Parse `:::tabs` / `== Label` blocks into text and tab groups. */
+function parseTabBlocks(source: string): DocBlock[] {
+  const lines = source.split("\n");
+  const blocks: DocBlock[] = [];
+  let text: string[] = [];
+
+  const flushText = () => {
+    const value = text.join("\n").trim();
+    if (value) blocks.push(value);
+    text = [];
+  };
+
+  for (let i = 0; i < lines.length; ) {
+    if (lines[i].trim() !== ":::tabs") {
+      text.push(lines[i]);
+      i += 1;
+      continue;
+    }
+
+    flushText();
+    i += 1;
+    const tabs: TabGroup[] = [];
+    let current: TabGroup | null = null;
+    let inFence = false;
+
+    for (; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      if (!inFence && line.trim() === ":::") {
+        i += 1;
+        break;
+      }
+      if (!inFence) {
+        const match = /^==\s+(.+?)\s*$/.exec(line);
+        if (match) {
+          if (current) tabs.push({ ...current, body: current.body.replace(/\n$/, "") });
+          current = { label: match[1], body: "" };
+          continue;
+        }
+      }
+      if (current) current.body += `${line}\n`;
+    }
+
+    if (current) tabs.push({ ...current, body: current.body.replace(/\n$/, "") });
+    if (tabs.length) blocks.push({ tabs });
+  }
+
+  flushText();
+  return blocks;
 }
 
 const components: Components = {
@@ -103,11 +158,44 @@ const components: Components = {
   },
 };
 
-/** Server-rendered Markdown with Anthill styling, GFM, heading anchors and callouts. */
-export function DocMarkdown({ children }: { children: string }) {
+function MarkdownBody({ children }: { children: string }) {
   return (
     <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]} components={components}>
       {children}
     </Markdown>
+  );
+}
+
+function DocTabs({ tabs }: { tabs: TabGroup[] }) {
+  return (
+    <Tabs defaultValue={tabs[0].label} className="my-6 gap-3">
+      <TabsList variant="line" className="w-full justify-start overflow-x-auto border-b">
+        {tabs.map((tab) => (
+          <TabsTrigger key={tab.label} value={tab.label} className="flex-none px-3">
+            {tab.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {tabs.map((tab) => (
+        <TabsContent key={tab.label} value={tab.label} className="mt-0">
+          <MarkdownBody>{tab.body}</MarkdownBody>
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
+}
+
+/** Server-rendered Markdown with Anthill styling, GFM, heading anchors, callouts and tabs. */
+export function DocMarkdown({ children }: { children: string }) {
+  return (
+    <>
+      {parseTabBlocks(children).map((block, i) =>
+        typeof block === "string" ? (
+          <MarkdownBody key={i}>{block}</MarkdownBody>
+        ) : (
+          <DocTabs key={i} tabs={block.tabs} />
+        ),
+      )}
+    </>
   );
 }
