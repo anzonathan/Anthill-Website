@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Anthill — Open swarm robotics", template: "%s — Anthill" },
   description:
-    "An open-source framework for students and researchers to simulate, train, coordinate, and monitor heterogeneous robot swarms.",
+    "Anthill is an open-source Python framework for robot swarms you command in plain language, in a 2D simulator, in MuJoCo or on real robots.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   openGraph: {
     title: "Anthill — One colony. Endless motion.",
-    description: "Open-source framework for heterogeneous robot swarms.",
+    description: "Open-source Python framework for LLM-commanded robot swarms: 2D, MuJoCo and real robots.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },

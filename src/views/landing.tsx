@@ -18,31 +18,31 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Link from "next/link";
 
 const stages = [
-  { id: "01", label: "Simulate", detail: "Model heterogeneous agents and the worlds they move through.", icon: IconHexagons },
-  { id: "02", label: "Train", detail: "Optimise colony behaviours with reproducible experiments.", icon: IconCpu },
-  { id: "03", label: "Orchestrate", detail: "Deploy missions across mixed fleets from one control plane.", icon: IconRoute },
-  { id: "04", label: "Observe", detail: "Read every signal: telemetry, paths, and decisions in real time.", icon: IconEye },
+  { id: "01", label: "Simulate", detail: "Spawn 1–32 robots in the fast 2D simulator, or up to 8 in MuJoCo 3D physics.", icon: IconHexagons },
+  { id: "02", label: "Command", detail: "Talk to the swarm through an LLM, or drive any robot with the keyboard.", icon: IconRoute },
+  { id: "03", label: "Replay", detail: "Every session is a mission: rewind to any step, branch, save, replay exactly.", icon: IconEye },
+  { id: "04", label: "Deploy", detail: "Run the same colony on Hiwonder MasterPi robots over Wi-Fi.", icon: IconCpu },
 ];
 
 const features = [
   {
-    title: "Heterogeneous by default",
-    text: "Ground, aerial and fixed units share one task language. Modules combine into one dependable system.",
+    title: "One codebase, any body",
+    text: "Point, kiwi, mecanum and differential drives, LeKiwi, MasterPi, or your own URDF: the same code runs in 2D, in MuJoCo and on real robots.",
     icon: IconHexagons,
   },
   {
-    title: "Ant-colony routing",
-    text: "Pheromone-inspired path planning turns local decisions into coordinated, fault-tolerant movement.",
+    title: "Ant-colony routing, and more",
+    text: "A*, RRT*, ant colony optimisation, prioritized and conflict-based search, plus an RL benchmark where obstacles move, open and close.",
     icon: IconRoute,
   },
   {
-    title: "Live observability",
-    text: "Every agent, trail and pulse is inspectable. Lime means verified and connected — nothing else.",
+    title: "An LLM you can trust with robots",
+    text: "Plain-language commands become checked tool calls. Unknown robots, unreachable targets and invented results are caught in code, not left to the model.",
     icon: IconBroadcast,
   },
   {
     title: "Built in the open",
-    text: "MIT-licensed core, documented APIs, and examples you can run on a laptop before touching hardware.",
+    text: "Apache-2.0, documented APIs, and offline tests. Everything runs on a laptop CPU before touching hardware.",
     icon: IconBook2,
   },
 ];
@@ -59,7 +59,7 @@ export default function LandingPage() {
           <div className="flex flex-col justify-center">
             <Badge variant="outline" className="eyebrow mb-6 w-fit gap-2 bg-background px-3 py-1">
               <span className="size-2 bg-brand-lime" aria-hidden />
-              v1.0 · Open-source swarm robotics
+              v0.1 alpha · Open-source swarm robotics
             </Badge>
             <h1 className="text-[clamp(3rem,8vw,6.5rem)] leading-[0.88] font-bold tracking-[-0.07em]">
               ONE COLONY.
@@ -67,8 +67,8 @@ export default function LandingPage() {
               <span className="text-primary">ENDLESS</span> MOTION.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Anthill is the open framework for deploying heterogeneous robot swarms — from
-              simulation and training to orchestration and observability.
+              Anthill is an open-source Python framework for robot swarms you command in plain
+              language — in a 2D simulator, in MuJoCo, or on real robots.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="eyebrow h-12 px-6 shadow-brand-ink transition-transform hover:-translate-y-0.5 dark:shadow-none">
@@ -92,16 +92,16 @@ export default function LandingPage() {
             </div>
             <div className="absolute top-4 left-4 flex items-center gap-2 border bg-background/90 px-3 py-2">
               <AnthillMark className="size-5 text-foreground" />
-              <span className="eyebrow">Warehouse mesh 04</span>
+              <span className="eyebrow">Illustration</span>
             </div>
             <div className="absolute top-4 right-4 bg-success px-3 py-2 font-mono text-[10px] text-success-foreground">
-              ● 128 AGENTS ONLINE
+              ● SIMULATION
             </div>
             <div className="absolute inset-x-4 bottom-4 grid grid-cols-3 border bg-background/90">
               {[
-                ["Coverage", "94.8%"],
-                ["Sync latency", "12ms"],
-                ["Tasks", "1,284"],
+                ["Sim robots", "1–32"],
+                ["Physical robots", "2"],
+                ["Planners", "5"],
               ].map(([k, v]) => (
                 <div key={k} className="border-r p-3 last:border-r-0">
                   <div className="eyebrow text-[10px] text-muted-foreground">{k}</div>
@@ -174,11 +174,11 @@ export default function LandingPage() {
           <div>
             <p className="eyebrow text-primary">03 / Quickstart</p>
             <h2 className="mt-3 text-4xl leading-[0.95] font-bold tracking-[-0.05em] md:text-5xl">
-              YOUR FIRST COLONY IN FIVE MINUTES.
+              YOUR FIRST COLONY IN TEN MINUTES.
             </h2>
             <p className="mt-6 max-w-md text-muted-foreground">
-              Spin up a simulated colony, dispatch a mission and watch it converge — no hardware
-              needed.
+              Install with uv, open the web app, and send your first command in plain language —
+              no hardware or GPU needed. Works on macOS, Linux and Windows.
             </p>
             <Button asChild variant="link" className="eyebrow mt-4 px-0">
               <Link href="/docs/getting-started">
@@ -194,12 +194,14 @@ export default function LandingPage() {
               <span className="eyebrow ml-2 text-muted-foreground">terminal</span>
             </div>
             <CardContent className="overflow-x-auto p-5 font-mono text-sm leading-7">
-              <div><span className="text-muted-foreground">$</span> pip install anthill</div>
-              <div><span className="text-muted-foreground">$</span> anthill init my-colony --template warehouse</div>
-              <div><span className="text-muted-foreground">$</span> anthill sim up --agents 32</div>
-              <div className="text-brand-lime">✓ colony online · 32/32 agents · sync 11ms</div>
-              <div><span className="text-muted-foreground">$</span> anthill mission run sweep.yaml</div>
-              <div className="text-brand-amber">→ converging… path_conf 0.984</div>
+              <div><span className="text-muted-foreground">$</span> git clone https://github.com/anzonathan/Ant-Hill.git &amp;&amp; cd Ant-Hill</div>
+              <div><span className="text-muted-foreground">$</span> uv sync --dev --extra mujoco</div>
+              <div><span className="text-muted-foreground">$</span> pnpm -C web install &amp;&amp; pnpm -C web build</div>
+              <div><span className="text-muted-foreground">$</span> ollama pull qwen3:1.7b</div>
+              <div><span className="text-muted-foreground">$</span> uv run anthill run --web --llm</div>
+              <div className="text-brand-lime">Anthill live view: http://127.0.0.1:8000 (Ctrl+C to stop)</div>
+              <div><span className="text-muted-foreground">chat&gt;</span> send ant_1 to the top right corner</div>
+              <div className="text-brand-amber">✓ ant_1 heading to (11.62, 7.62) as cmd_1</div>
             </CardContent>
           </Card>
         </div>

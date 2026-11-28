@@ -44,7 +44,7 @@ export function SiteHeader({ className }: { className?: string }) {
         </nav>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
-            <a href="https://github.com/anzonathan/Anthill-Website" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a href="https://github.com/anzonathan/Ant-Hill" target="_blank" rel="noreferrer" aria-label="Anthill on GitHub">
               <IconBrandGithub />
             </a>
           </Button>
@@ -72,8 +72,8 @@ export function SiteFooter() {
         </div>
         {[
           { title: "Product", items: [["Live demo", "/login"], ["Platform", "/#platform"], ["Brand system", "/brand"]] },
-          { title: "Docs", items: [["Getting started", "/docs/getting-started"], ["Installation", "/docs/installation"], ["Using the theme", "/docs/theming"]] },
-          { title: "Community", items: [["GitHub", "https://github.com/anzonathan/Anthill-Website"], ["Contributing", "/docs/contributing"]] },
+          { title: "Docs", items: [["Getting started", "/docs/getting-started"], ["Installation", "/docs/installation"], ["Core concepts", "/docs/core-concepts"], ["CLI reference", "/docs/cli"]] },
+          { title: "Community", items: [["GitHub", "https://github.com/anzonathan/Ant-Hill"], ["Issues", "https://github.com/anzonathan/Ant-Hill/issues"], ["Contributing", "/docs/contributing-code"], ["Website source", "https://github.com/anzonathan/Anthill-Website"]] },
         ].map((col) => (
           <div key={col.title} className="space-y-3">
             <h3 className="eyebrow text-muted-foreground">{col.title}</h3>
@@ -91,7 +91,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-5 eyebrow text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
-          <span>Open source / built in the open</span>
+          <span>Open source · Apache-2.0</span>
           <span>Anthill © {new Date().getFullYear()}</span>
         </div>
       </div>
