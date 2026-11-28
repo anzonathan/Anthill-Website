@@ -1,71 +1,71 @@
 ---
 title: Getting started
-description: Spin up a simulated colony, dispatch a mission and watch it converge — no hardware required.
+description: Install Anthill, start the web app, and move your first robot, in about ten minutes.
 category: Introduction
 order: 2
 ---
 
-## 1. Install
+This page gets the simulator and web app running on your machine. It works on macOS, Linux and Windows; see [Installation](/docs/installation) for per-OS details.
+
+## 1. Install the tools
+
+- [uv](https://docs.astral.sh/uv/) (Python package manager). macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+- [Node.js 20+](https://nodejs.org), then `npm install -g pnpm`
+- Optional, for the LLM chat: [Ollama](https://ollama.com/download)
+
+## 2. Get the code and install
 
 ```bash
-pip install anthill
-anthill --version
+git clone https://github.com/anzonathan/Ant-Hill.git
+cd Ant-Hill
+uv sync --dev --extra mujoco                   # Python 3.12 is downloaded if needed
+pnpm -C web install && pnpm -C web build       # the web app frontend
 ```
 
-> [!TIP]
-> Use a virtual environment (`python -m venv .venv`) so the simulator's dependencies stay isolated.
-
-## 2. Create a colony
+## 3. Start the web app
 
 ```bash
-anthill init my-colony --template warehouse
-cd my-colony
+uv run anthill run --web
 ```
 
-This creates:
+Your browser opens `http://127.0.0.1:8000` with four robots driving to random goals on a 12 × 8 m map. The app keeps running after they arrive; press **Ctrl+C** in the terminal to stop.
+
+## 4. Give a command in plain language
+
+Pull a small tool-calling model and restart with the chat on:
+
+```bash
+ollama pull ibm/granite4:3b
+uv run anthill run --web --llm
+```
+
+In the chat panel, type:
 
 ```text
-my-colony/
-├── colony.yaml      # agents and their capabilities
-├── worlds/          # maps and obstacles
-└── missions/        # task definitions
+send ant_1 to the top right corner
 ```
 
-## 3. Start the simulator
+The chat shows what happens step by step:
 
-```bash
-anthill sim up --agents 32
+```text
+Target: ant_1 → (12, 8)
+Working out path…
+✓ ant_1 heading to (11.62, 7.62) as cmd_1: 9.4 m path, 38 waypoints (...)
+Done: 1 command sent.
 ```
 
-You should see `✓ colony online · 32/32 agents`.
+A corner itself is unreachable for a robot's body, so the simulator picks the nearest reachable point and says so. See [LLM operator](/docs/llm-operator) for what the model can and cannot do.
 
-## 4. Run a mission
+## 5. Drive a robot yourself
 
-```yaml
-# missions/sweep.yaml
-name: aisle-sweep
-goal: coverage
-target: 0.92
-units:
-  - class: ground-scout
-    count: 24
-  - class: aerial-mapper
-    count: 8
-```
+Open **Drive** in the sidebar, pick a robot, switch **Keyboard control** on, and hold **W A S D** (and **Q / E** to turn). See [Keyboard control](/docs/keyboard-control).
 
-```bash
-anthill mission run missions/sweep.yaml
-```
+## 6. Rewind and save
 
-## 5. Observe
-
-```bash
-anthill observe --open
-```
-
-The control plane opens in your browser. It uses the same layout as the [demo dashboard](/login).
+Open **Timeline**, drag back to an earlier step and press **Run**: the recorded commands replay exactly. **Missions → Save mission** writes the session to `missions/<name>.json`. See [Web app and missions](/docs/web-app).
 
 ## Next steps
 
-- Learn the [core concepts](/docs/core-concepts).
-- Build a UI with the [Anthill theme](/docs/theming).
+- Physics instead of 2D: start a **MuJoCo** session from **New mission**, see [MuJoCo and robot models](/docs/mujoco).
+- Physical robots: [Real robots](/docs/real-robots).
+- Benchmarks: `uv run anthill bench` (planners) and `uv run anthill rl-eval` ([RL benchmark](/docs/rl-benchmark)).

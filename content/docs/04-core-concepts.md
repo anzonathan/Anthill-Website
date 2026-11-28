@@ -1,35 +1,66 @@
 ---
 title: Core concepts
-description: The five ideas everything in Anthill is built on.
-category: Guides
-order: 1
+description: The pieces Anthill is built from, and how a command becomes robot motion.
+category: Introduction
+order: 4
 ---
 
-Anthill's visual grammar mirrors its architecture: **nodes are agents, lines are decisions, pulses are live events.**
+Anthill separates **deciding** (what each robot should do), **planning** (how to get there) and **running** (simulator or hardware) behind small interfaces, so the same colony runs on any backend.
 
-## Agents
+```text
+   You (chat, keyboard, missions)       Queen (MockQueen / LLMQueen)
+                  \                     /      slow loop, ~2 Hz: assigns tasks
+                   v                   v
+               Colony / session: task claims, metrics, recording
+                   |                          |
+          Planner (A*, RRT*, ...)        Skill per ant      fast loop, 50 Hz
+                   |                          |
+                   +------> Backend <---------+
+                   sim2d · mujoco · real (MasterPi)
+```
 
-An agent is one robot (or simulated robot). Each has a **unit class** that declares its capabilities.
+## Ants and embodiments
 
-| Unit class | Typical role |
+An **ant** is one robot. Its **embodiment** describes its body: drive type (`kiwi`, `mecanum`, `diff`, `holonomic`), footprint radius, speed and acceleration limits, and joint names for an arm. Built-in embodiments: `point`, `kiwi`, `diff`, `mecanum`, `lekiwi` (kiwi base with an SO-100 arm) and `masterpi` (mecanum base with an arm). Any URDF can be added as a robot model; see [MuJoCo and robot models](/docs/mujoco).
+
+## Tasks and the Queen
+
+A **task** is a goal ("reach (8, 6)"). The **Queen** assigns tasks to idle ants, at a slow rate. `MockQueen` uses a heuristic (nearest free ant); `LLMQueen` asks a language model through a tool schema, validates every call, and falls back to the heuristic on bad output. Claims are atomic, so two ants never take the same task.
+
+## Skills
+
+A **skill** turns a goal into velocity commands at 50 Hz. `NavigateSkill` follows a planned path with pure pursuit; `PickPlaceSkill` handles manipulation; `VLASkill` wraps a learned vision-language-action policy. Skills report when they are done and whether they succeeded.
+
+## Planners
+
+All planners share one signature, `plan(world, starts, goals, footprint)`, and return a path per robot:
+
+| Planner | Kind |
 | --- | --- |
-| Ground scout | Exploration, light transport |
-| Aerial mapper | Mapping, overhead inspection |
-| Heavy carrier | Payload transport |
-| Relay node | Extends network coverage |
+| `astar` | 8-connected grid A\* with footprint inflation |
+| `rrt_star` | sampling-based, continuous paths |
+| `aco` | ant colony optimisation (pheromones) |
+| `prioritized` | multi-robot, space-time A\* in priority order |
+| `cbs` | multi-robot conflict-based search |
 
-## Colonies
+## Backends
 
-A colony is a set of agents that share state and coordinate. Colonies are **heterogeneous**: mixed unit classes are the norm.
+A **backend** steps the world and reports state and sensor readings (lidar-like ranges):
 
-## Missions
+| Backend | Use |
+| --- | --- |
+| `sim2d` | fast vectorised 2D kinematics; the default |
+| `mujoco` | 3D rigid-body physics, URDF/MJCF robot models, 3D window |
+| `real` | physical Hiwonder MasterPi robots over a UDP bridge |
 
-A mission declares a goal (coverage, delivery, inspection) and the units allowed to pursue it. The orchestrator assigns tasks; agents negotiate the rest locally.
+## Worlds and environments
 
-## Trails
+A **world** is a bounded map of circle and rectangle obstacles on a grid (default 0.25 m cells). An **environment** is a saved world in `environments/`, such as `arena-4ft`, a 4 ft × 4 ft floor on 5 cm cells.
 
-Inspired by ant colony optimisation, agents leave virtual pheromone **trails** on paths that worked. Stronger trails attract more agents; unused trails evaporate.
+## Sessions and missions
 
-## Telemetry
+In the web app, the running simulation is a **session**. Everything that changes it (chat commands, keyboard driving) is recorded with its step, so the session is also a **mission**: you can rewind, replay, branch and save it. Replays are exact, because the simulation is deterministic for a given setup and seed.
 
-Every agent streams position, battery, task state and path confidence. In the UI, **Sensor Lime** marks verified, live signals — and nothing else.
+## Where to read more
+
+The architecture document in the repository has the full design: [docs/ANTHILL_ARCHITECTURE.md](https://github.com/anzonathan/Ant-Hill/blob/main/docs/ANTHILL_ARCHITECTURE.md).

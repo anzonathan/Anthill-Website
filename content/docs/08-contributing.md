@@ -1,15 +1,15 @@
 ---
 title: Writing docs
-description: Add or edit a docs page using plain Markdown.
+description: Add or edit a page of these website docs using plain Markdown.
 category: Contributing
-order: 1
+order: 2
 ---
 
 Docs are Markdown files in `content/docs/`. Save a file and it appears in the sidebar — no config needed. Pages are prerendered at build time.
 
 ## Add a page
 
-Create `content/docs/09-my-page.md`:
+Create `content/docs/19-my-page.md`:
 
 ```markdown
 ---

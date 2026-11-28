@@ -1,8 +1,8 @@
 ---
 title: Demo mode
 description: How the website's demo login and dashboard work, and how to swap them for real auth.
-category: Guides
-order: 2
+category: Website
+order: 1
 ---
 
 The demo lets anyone explore the control plane without an account.

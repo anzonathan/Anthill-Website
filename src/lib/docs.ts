@@ -39,7 +39,7 @@ function readDocs(): Record<string, string> {
 const files = readDocs();
 
 /** Category order in the sidebar. Unlisted categories are appended alphabetically. */
-const CATEGORY_ORDER = ["Introduction", "Guides", "Brand + UI", "Contributing"];
+const CATEGORY_ORDER = ["Introduction", "Guides", "Reference", "Website", "Brand + UI", "Contributing"];
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
