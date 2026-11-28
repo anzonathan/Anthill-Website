@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/#platform", label: "Platform" },
   { href: "/docs", label: "Docs" },
-  { href: "/brand", label: "Brand" },
 ];
 
 export function SiteHeader({ className }: { className?: string }) {
@@ -67,11 +66,11 @@ export function SiteFooter() {
         <div className="space-y-4">
           <AnthillLogo markClassName="size-7" />
           <p className="max-w-xs text-sm text-muted-foreground">
-            Open infrastructure for collective intelligence.
+            Built for robotics students at UCU.
           </p>
         </div>
         {[
-          { title: "Product", items: [["Live demo", "/login"], ["Platform", "/#platform"], ["Brand system", "/brand"]] },
+          { title: "Product", items: [["Live demo", "/login"], ["Platform", "/#platform"], ["Branding", "/brand"]] },
           { title: "Docs", items: [["Getting started", "/docs/getting-started"], ["Installation", "/docs/installation"], ["Core concepts", "/docs/core-concepts"], ["CLI reference", "/docs/cli"]] },
           { title: "Community", items: [["GitHub", "https://github.com/anzonathan/Ant-Hill"], ["Issues", "https://github.com/anzonathan/Ant-Hill/issues"], ["Contributing", "/docs/contributing-code"]] },
         ].map((col) => (
