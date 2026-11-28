@@ -5,9 +5,11 @@ category: Guides
 order: 1
 ---
 
-`uv run anthill run --web` starts the control app at `http://127.0.0.1:8000`: a FastAPI server that runs the simulation and serves a React frontend. All visualisation and map editing happen in the browser.
+`uv run anthill up` starts the control app at `http://127.0.0.1:8000`: a FastAPI server that runs the simulation and serves a React frontend. It builds the frontend first when its sources have changed, and turns the operator chat on. All visualisation, map editing and robot setup happen in the browser.
 
 ```bash
+uv run anthill up                                          # one command: build if needed, chat on
+uv run anthill up --lan --no-browser                       # reachable from phones and other laptops
 uv run anthill run --web                                   # 4 robots on a 12 x 8 m map
 uv run anthill run --web --llm                             # + operator chat
 uv run anthill run --web --host 0.0.0.0 --no-browser       # reachable from your network
@@ -33,16 +35,21 @@ The sidebar switches between views. The live map, with robots, obstacles, goals 
 
 ## Starting a session: New mission
 
-**New mission** sets up a fresh session in four groups:
+**New mission** sets up a fresh session in these groups:
 
 | Group | Fields |
 | --- | --- |
 | **Mission** | Name |
-| **Colony** | Robots (count), Seed, **Simulator** (2D or MuJoCo), **Robot model**, **Add a robot model** (upload a URDF) |
-| **World** | Map: keep the current one, start **Blank**, **Draw** a new one, or pick a **Saved** environment; Random obstacles (placed with the seed); **Save the current map** as a new environment |
+| **Colony** | Robots (count), Seed, **Simulator** (**2D**, **MuJoCo** or **Real robots**), **Robot model**, **Add a robot model** (upload a URDF) |
+| **Connect robots** | Real robots only: one bridge address per robot, in ant order; chips for robots in `calibration.json`; **Test connection** ([Real robots](/docs/real-robots)) |
+| **World** | Map: keep the current one, start **Blank**, **Draw** a new one, or pick a **Saved** environment; **arena size** (width and height in metres, grid in centimetres); Random obstacles (placed with the seed); **Save the current map** as a new environment |
 | **Operator** | LLM: the model the chat uses |
 
 The current session is replaced; if it has unsaved changes you are asked first. You can also open a saved mission from the same dialog.
+
+### Arena size
+
+**Width**, **Height** and **Grid** set the arena for **Blank** and **Draw** maps; the origin is the bottom-left corner. **Keep** and **Saved** use their own size, shown greyed out. Limits: 0.5 to 100 m per side, a 2 to 100 cm grid, and at most 250,000 grid cells (the dialog shows the count and asks for a coarser grid above that). Small real floors need a fine grid: a 1.22 × 1.22 m floor on a 5 cm grid leaves room to plan, the default 25 cm grid does not.
 
 ## Drawing a map
 

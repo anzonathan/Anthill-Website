@@ -25,10 +25,10 @@ pnpm -C web install && pnpm -C web build       # the web app frontend
 ## 3. Start the web app
 
 ```bash
-uv run anthill run --web
+uv run anthill up
 ```
 
-Your browser opens `http://127.0.0.1:8000` with four robots driving to random goals on a 12 × 8 m map. The app keeps running after they arrive; press **Ctrl+C** in the terminal to stop.
+One command: it builds the web app if needed and opens `http://127.0.0.1:8000`, with four robots driving to random goals on a 12 × 8 m map. The **New mission** dialog opens first: set the arena size, the simulator, or connect real robots there. The app keeps running after the robots arrive; press **Ctrl+C** in the terminal to stop.
 
 ## 4. Give a command in plain language
 
@@ -37,7 +37,7 @@ Pull a small tool-calling model and restart with the chat on:
 ```bash
 ollama pull qwen3:1.7b
 export LLM_MODEL=qwen3:1.7b       # PowerShell: $env:LLM_MODEL = "qwen3:1.7b"
-uv run anthill run --web --llm
+uv run anthill up                 # chat is on by default
 ```
 
 We recommend `qwen3:1.7b`: it is the model Anthill was tested with and answers in about 20 s on a laptop CPU.

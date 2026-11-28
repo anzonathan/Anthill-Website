@@ -32,21 +32,36 @@ Position is estimated from the commanded velocity (dead reckoning), so it drifts
 uv run python deploy/calibrate.py <robot-ip>
 ```
 
-It checks the turn direction, drives 45 cm and spins once, asks what you measured, and saves `calibration.json`, which `anthill run --backend real` loads automatically (`--calibration PATH` to choose another file).
+It checks the turn direction, drives 45 cm and spins once, asks what you measured, and saves `calibration.json`. The web app and `anthill run --backend real` load it automatically (`--calibration PATH` to choose another file).
 
-## Drive them
+## Connect them from the web app
+
+```bash
+uv run anthill up
+```
+
+In the **New mission** dialog:
+
+1. **Colony → Simulator → Real robots.** The robot model switches to MasterPi.
+2. **Connect robots:** type each robot's bridge address, in ant order (`192.168.1.41`, or `host:port`; the default port is 9100). Robots in `calibration.json` appear as chips; click one to add it.
+3. **Test connection.** Each bridge gets a stop command only, so the wheels never move. Each row shows **Answering** with battery voltage and sonar range, or why it did not answer. Robots already driven by the current session are reported from their live link instead.
+4. **World:** set the arena to the real floor. Pick **Blank** and enter width, height and grid (for example 1.22 × 1.22 m on a 5 cm grid), or **Saved → arena-4ft**.
+5. **Connect and start.** The toast and the **Missions** panel list where to place each robot.
+
+- Robots start with no goals. Robot *i* starts in the bottom-left corner facing +x: (0.275, 0.275), (0.275, 0.625), … m for a MasterPi on 5 cm cells. Put the robots there.
+- Then use the chat ("move ant_0 to 1, 0.275") or **Drive**.
+- On a 4 ft × 4 ft floor (1.22 m) on 5 cm cells, a MasterPi can put its centre anywhere in x, y ∈ [0.15, 1.05] m.
+
+### From the command line
 
 ```bash
 uv run anthill run --backend real --web --llm --environment arena-4ft --robot <ip-1> --robot <ip-2>
 ```
 
-- Use one `--robot` per physical robot (default port 9100).
-- Robots start with no goals. Robot *i* is assumed to start in the bottom-left corner facing +x: (0.275, 0.275), (0.275, 0.625), … m for a MasterPi on 5 cm cells. The terminal prints each start; put the robots there before starting.
-- Then use the chat ("move ant_0 to 1, 0.275") or **Drive**.
-- Small floors need a fine grid. `--environment arena-4ft` is a 4 ft × 4 ft floor (1.22 m) on 5 cm cells, where a MasterPi can put its centre anywhere in x, y ∈ [0.15, 1.05] m. Otherwise make `--grid` match the real floor.
+Use one `--robot` per physical robot; the terminal prints each start. Make `--grid` match the real floor.
 
 ## Limits and safety
 
 - The bridge drives forward and turn only, so robots are planned as differential drive at up to 0.3 m/s. Forward motion is cut when the sonar reads under 12 cm.
-- Rewind, loading a mission and starting a new session are disabled on hardware, because a replay would drive the robots.
+- Rewind and loading a mission are disabled on hardware, and a mission saved with real robots is never replayed, because a replay would drive them. Starting a new mission stops the connected robots first.
 - **Ctrl+C** sends stop commands; the 0.5 s watchdog on each robot is the backstop.

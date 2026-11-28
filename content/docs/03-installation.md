@@ -78,7 +78,7 @@ Check the install:
 
 ```bash
 uv run pytest
-uv run anthill run --web
+uv run anthill up          # builds the web app if needed, then opens it
 ```
 
 ## The MuJoCo window on each OS

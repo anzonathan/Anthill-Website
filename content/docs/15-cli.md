@@ -7,6 +7,24 @@ order: 1
 
 Run commands with `uv run anthill <command>`. Each has `--help`.
 
+## `anthill up`
+
+One command to start everything: builds the web app when `web/src` is newer than the build, then runs `anthill run --web --llm`. Set the simulator, robots, real-robot addresses and arena size in the **New mission** dialog.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--lan` | off | serve on `0.0.0.0` so other devices on the network can open it |
+| `--port PORT` | `8000` | web app port |
+| `--no-llm` | off | run without the operator chat |
+| `--no-browser` | off | do not open a browser |
+| `--rebuild` | off | rebuild the web app even if it looks current |
+| `--calibration PATH` | `calibration.json` | robot calibration for real robots |
+
+```bash
+uv run anthill up
+uv run anthill up --lan --no-browser --port 8080
+```
+
 ## `anthill run`
 
 Runs a swarm scenario: headless by default, or in the web app with `--web`.
