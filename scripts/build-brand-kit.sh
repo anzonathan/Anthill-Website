@@ -17,6 +17,9 @@ for v in ink orange cream; do
   for s in 192 512 1024; do rsvg-convert -w $s -h $s "$B/svg/anthill-icon-$v.svg" -o "$B/png/anthill-icon-$v-$s.png"; done
 done
 rsvg-convert -w 1200 -h 630 "$B/svg/anthill-og.svg" -o "$B/png/anthill-og.png"
+# QR codes -> https://anthillrobotics.vercel.app
+node scripts/generate-qr.cjs "$B/qr"
+for f in anthill-qr anthill-qr-reversed anthill-qr-plain; do rsvg-convert -w 1024 -h 1024 "$B/qr/$f.svg" -o "$B/qr/$f.png"; done
 # Site icons
 cp "$B/svg/favicon.svg" public/favicon.svg
 rsvg-convert -w 32 -h 32 "$B/svg/anthill-mark.svg" -o public/favicon-32.png
@@ -28,5 +31,5 @@ cp "$B/png/anthill-og.png" public/og.png
 # Theme + kit
 cp src/styles/anthill-theme.css "$B/anthill-theme.css"
 rm -f "$B/anthill-brand-kit.zip"
-(cd "$B" && zip -qr anthill-brand-kit.zip svg png anthill-theme.css tokens.json README.md)
+(cd "$B" && zip -qr anthill-brand-kit.zip svg png qr anthill-theme.css tokens.json README.md)
 echo "Brand kit rebuilt in $B"

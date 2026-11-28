@@ -13,6 +13,7 @@ Logo: **Direction 06 — Modular Colony.** Three hex modules on a 112-unit grid.
 | `svg/anthill-og.svg` | Social card, 1200×630 |
 | `svg/favicon.svg` | Favicon, adapts to dark mode |
 | `png/` | Transparent PNG exports, 64–1024 px |
+| `qr/anthill-qr*.svg/png` | QR codes for https://anthillrobotics.vercel.app (branded, reversed, plain) |
 | `anthill-theme.css` | shadcn/ui (Tailwind v4) theme variables |
 | `tokens.json` | Design tokens (W3C DTCG format) |
 
